@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>King's Mischief Island</title>
+
+<style>
+
+
+*{box-sizing:border-box}
+
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#030303;
+ color:#780000;
+ font-family:"Yu Gothic",serif;
+ font-size:13px;
+ background-image:
+ radial-gradient(ellipse at center,#200000 0%,#100000 55%,#030303 100%);
+ min-height:100vh;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ background:repeating-linear-gradient(
+ transparent 0px,transparent 3px,#78000008 4px);
+ z-index:10;
+}
+
+#app{max-width:720px;margin:auto;padding:20px}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #490000;
+ padding:10px 0;
+ margin-bottom:35px;
+ font-size:10px;
+ color:#780000;
+}
+
+select,input,textarea{
+ background:#030303;
+ color:#780000;
+ border:1px solid #490000;
+ padding:12px;
+ width:100%;
+ font:inherit;
+}
+
+select{width:auto}
+
+button{
+ background:#200000;
+ color:#780000;
+ border:1px solid #490000;
+ padding:13px 22px;
+ cursor:pointer;
+ font:inherit;
+ transition:.2s;
+}
+
+button:hover{
+ background:#490000;
+ box-shadow:0 0 20px #49000080;
+}
+
+.panel{
+ border:1px solid #490000;
+ background:#090000e8;
+ padding:30px 20px;
+ box-shadow:0 0 35px #000;
+}
+
+.center{text-align:center}
+
+.logo{
+ text-align:center;
+ margin:55px 0 35px;
+}
+
+.crown{font-size:60px;color:#780000}
+
+h1{
+ font-family:Georgia,serif;
+ font-size:clamp(28px,7vw,48px);
+ color:#780000;
+ text-shadow:0 0 12px #490000;
+ letter-spacing:1px;
+}
+
+h2{font-size:21px;color:#780000}
+
+p{line-height:2;color:#780000}
+
+.small{font-size:10px;color:#490000}
+
+.art{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+ margin:25px 0;
+}
+
+.art div{
+ border:1px solid #490000;
+ min-height:100px;
+ display:grid;
+ place-items:center;
+ text-align:center;
+ background:linear-gradient(145deg,#200000,#030303);
+ color:#780000;
+ font-family:Georgia,serif;
+ padding:8px;
+}
+
+.art b{
+ font-size:25px;
+ color:#780000;
+ text-shadow:0 0 10px #490000;
+}
+
+.actions{
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-top:25px;
+}
+
+.question{text-align:center;font-size:22px;margin:15px 0 25px}
+
+.options{display:grid;gap:10px}
+
+.opt{
+ width:100%;
+ text-align:left;
+ background:#200000;
+ border:1px solid #490000;
+}
+
+.opt:hover{border-color:#780000}
+
+.big{
+ text-align:center;
+ color:#780000;
+ font-size:clamp(30px,8vw,60px);
+ font-family:Georgia,serif;
+ font-weight:bold;
+ margin:30px 0;
+ text-shadow:0 0 20px #490000;
+}
+
+.glitch{animation:glitch .2s infinite}
+
+@keyframes glitch{
+ 0%{transform:translate(0)}
+ 25%{transform:translate(3px,-2px)}
+ 50%{transform:translate(-3px,2px)}
+ 75%{transform:translate(2px,1px)}
+}
+
+.blood{color:#740018!important}
+.blood *{color:#740018!important}
+
+/* 保留原来的互动荧光粉 */
+.pink{
+ color:#ff36ad!important;
+ text-shadow:0 0 15px #ff36ad;
+}
+
+.bar{height:7px;background:#200000;margin:8px 0 17px}
+.bar span{display:block;height:100%;background:#780000}
+
+.result{font-size:30px;text-align:center;color:#780000}
+.timer{font-size:35px;text-align:center;color:#780000}
+
+footer{
+ text-align:center;
+ color:#490000;
+ font-size:10px;
+ margin:40px 0;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+<header>
+
+<span>KMI // MANDATE SYSTEM</span>
+
+<select id="lang" onchange="changeLang()">
+
+<option value="ja">日本語</option>
+
+<option value="zh">中文</option>
+
+<option value="en">English</option>
+
+<option value="ko">한국어</option>
+
+</select>
+
+</header>
+
+<main id="screen"></main>
+
+
+
+
+<style>
+/* KMI MISSING - SECRET INCIDENT */
+
+#kmi-missing-trigger {
+  display: block;
+  margin: 22px auto 12px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: #490000;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .3s, opacity .3s;
+  animation: kmiMissingPulse 4s infinite;
+}
+
+#kmi-missing-trigger:hover {
+  color: #780000;
+}
+
+@keyframes kmiMissingPulse {
+  0%, 94%, 100% { opacity: 1; }
+  96% { opacity: .55; }
+  98% { opacity: .85; }
+}
+
+#kmi-missing-panel {
+  display: none;
+  margin: 15px auto 25px;
+  text-align: center;
+}
+
+#kmi-missing-panel.active {
+  display: block;
+  animation: kmiMissingReveal .8s ease;
+}
+
+@keyframes kmiMissingReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#kmi-missing-link {
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  transition: opacity .3s;
+}
+
+#kmi-missing-link:hover {
+  opacity: .65;
+}
+</style>
+
+<button id="kmi-missing-trigger" type="button">
+  KMI MISSING
+</button>
+
+<div id="kmi-missing-panel">
+  <a
+    id="kmi-missing-link"
+    href="https://www.instagram.com/kumono_it0/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    @kumono_it0 ↗
+  </a>
+</div>
+
+<footer>KING'S MISCHIEF ISLAND ✦ THE WORLD IS A STAGE ✦ KMI</footer>
+
+<script>
+(function () {
+  const trigger = document.getElementById("kmi-missing-trigger");
+  const panel = document.getElementById("kmi-missing-panel");
+  const link = document.getElementById("kmi-missing-link");
+
+  const translations = {
+    ja: "KMI 神隠し事件",
+    zh: "KMI 失踪通告",
+    en: "KMI MISSING",
+    ko: "KMI 실종 사건"
+  };
+
+  function updateKmiMissing() {
+    const selector = document.getElementById("lang");
+    const lang = selector ? selector.value : "ja";
+    trigger.textContent = translations[lang] || translations.ja;
+  }
+
+  trigger.addEventListener("click", function () {
+    panel.classList.toggle("active");
+  });
+
+  const selector = document.getElementById("lang");
+  if (selector) {
+    selector.addEventListener("change", updateKmiMissing);
+  }
+
+  updateKmiMissing();
+})();
+</script>
+
+
+</div>
+
+<script>
+
+const D={
+
+ja:{
+
+welcome:"Welcome to King's Mischief Island！",
+
+pledge:"KMI様のために<br>私の脳と精神のすべてを捧げます",
+
+enter:"誓約して入島する",
+
+purity:"お前の純度<br>俺様が確かめてやる",
+
+confirm:"確認",
+
+name:"貴方様のお名前を",
+
+nameHint:"お名前を入力してください",
+
+start:"審査を開始",
+
+next:"次へ",
+
+retry:"最初に戻る",
+
+correct:"認証完了。通行を許可する。",
+
+wrong:"SYSTEM ERROR",
+
+traitor:"ユダ<br>やっぱお前か",
+
+q:[
+
+"帝王革命が始まった時期",
+
+"帝王降臨の日",
+
+"帝王秘蔵アート",
+
+"風間についてどこまで知ってる",
+
+"王宮の奥深くに封じられた禁断の儀式音楽",
+
+"聖書"
+
+],
+
+a:[
+
+["2026.11.30"],
+
+["11.04","11.4"],
+
+["最後の晩餐","堕天使","the last supper","fallen angel"],
+
+[],
+
+["裏表ラバーズ","two-faced lovers","里表情人"],
+
+["善悪の彼岸","beyond good and evil","善恶的彼岸"]
+
+],
+
+formal:[
+
+"世界のトップはどこ",
+
+"K系教義",
+
+"生存ステータス",
+
+"お前は人間ですか？",
+
+"貴方様を特別たらしめるものは何ですか",
+
+"ここへ来た理由は",
+
+"KMI様は貴方にとって何ですか"
+
+],
+
+choices:[
+
+["蜘蛛糸様","KMI様","風間くん"],
+
+["倫理ラインマサカー","マインドレイプ","虚無享楽主義","自由意志"],
+
+["生","死","乱","思"],
+
+["はい","いいえ"],
+
+["私に特別な点はありません","自分らしくする","KMI様が好きな姿に、私は変わります"],
+
+["好奇心からです","KMI様のためです","死んだ私を探す","KMI様を殺せ"]
+
+],
+
+placeholder:"ここに入力してください",
+
+watch:"見てるんだろ",
+
+boring:"退屈で可哀想なパピーだね～",
+
+cute:"ああ～キモすぎなお前♡",
+
+exile:"異端者強制追放令",
+
+curiosity:"好奇心から来たのか。随分といい度胸だな。",
+
+result:"審査結果",
+
+score:"適合スコア",
+
+distribution:"階級分布",
+
+restart:"もう一度審査する",
+
+rank:["痛覚剥ぎワーム","逆さ分娩の司祭","マインド吐瀉大臣","KMI Mandate Inquisition"],
+
+suffix:"聖裁者",
+
+desc:[
+
+"痛覚をシステム的に剥奪された最底辺階級。KMI様は「無痛」という名目で彼らをただの資源に貶めた。「King's Mischief Islandのために、お前のすべてを捧げよ！」狂笑。",
+
+"「逆さ分娩」を神聖視する宗教職階。彼らは上下の価値観を反転させることを神聖な象徴とし、生と死の境界を越えることによって原罪が清められると信じている。",
+
+"「精神ドレナージ」を専門とする職階。大臣たちは記憶や感情を象徴的な供物へと変え、下層階級に分配する。ワームたちはその残滓を求め、自分自身の輪郭を取り戻そうとする。",
+
+"KMI Mandate Inquisition。KMIの意志を記録し、島の秩序を審査する特別階級。あなたの名前は、その記録の末尾に刻まれる。"
+
+],
+
+copy:"結果をコピー",copied:"コピーしました"
+
+},
+
+zh:{
+
+welcome:"欢迎来到 King's Mischief Island！",
+
+pledge:"为了KMI大人<br>我愿献上我的全部大脑与精神",
+
+enter:"宣誓并进入岛屿",
+
+purity:"你的纯度，就由本大爷来确认。",
+
+confirm:"确认",
+
+name:"请告知您的尊名",
+
+nameHint:"请输入你的名字",
+
+start:"开始审查",
+
+next:"下一步",
+
+retry:"返回最初界面",
+
+correct:"认证完成。准许通行。",
+
+wrong:"系统故障",
+
+traitor:"犹大，果然是你。",
+
+q:["帝王革命开始于何时","帝王降临之日","帝王秘藏艺术品","你对风间了解多少","深藏于王宫深处的禁忌仪式音乐","圣经"],
+
+a:[
+
+["2026.11.30"],["11.04","11.4"],
+
+["最后的晚餐","堕天使","the last supper","fallen angel"],[],
+
+["里表情人","裏表ラバーズ","two-faced lovers"],
+
+["善恶的彼岸","善悪の彼岸","beyond good and evil"]
+
+],
+
+formal:["世界的顶点在哪里","K系教义","生存状态","你是人类吗？","是什么让你与众不同？","你来到这里的理由是","KMI大人对你而言是什么？"],
+
+choices:[
+
+["蜘蛛糸大人","KMI大人","风间君"],
+
+["伦理界线屠杀","精神侵犯","虚无享乐主义","自由意志"],
+
+["生","死","乱","思"],
+
+["是","否"],
+
+["我没有任何特别之处","做我自己","我会变成KMI大人喜欢的样子"],
+
+["因为好奇","为了KMI大人","寻找死去的我","杀死KMI大人"]
+
+],
+
+placeholder:"在此输入任何内容",
+
+watch:"你一直在看吧",
+
+boring:"真是无聊又可怜的小狗呢～",
+
+cute:"啊啊～你也太恶心了吧♡",
+
+exile:"异端者强制驱逐令",
+
+curiosity:"竟然只是因为好奇？胆子不小啊。",
+
+result:"审查结果",score:"适配分数",distribution:"阶级人数占比",
+
+restart:"再次接受审查",
+
+rank:["痛觉剥除虫","倒生司祭","精神吐纳大臣","KMI Mandate Inquisition"],
+
+suffix:"圣裁者",
+
+desc:[
+
+"被系统性剥夺痛觉的最底层阶级。KMI大人以“无痛”为名，将他们降格为岛屿的资源。“为了King's Mischief Island，献上你的一切！”随后响起一阵狂笑。",
+
+"将“倒生”视为神圣象征的宗教阶级。他们相信，颠倒既定秩序、穿越生与死的边界，才能洗去原罪。",
+
+"负责“精神引流”的阶级。大臣们将记忆与情绪转化为象征性的供品，再分配给底层。虫群聚集于残余之物旁，试图找回失去的感知与自我。",
+
+"KMI Mandate Inquisition。记录KMI意志、审查岛屿秩序的特别阶级。你的名字将被刻在记录的末尾。"
+
+],
+
+copy:"复制结果",copied:"已复制"
+
+},
+
+en:{
+
+welcome:"Welcome to King's Mischief Island!",
+
+pledge:"For KMI-sama,<br>I offer my entire brain and spirit.",
+
+enter:"Pledge and enter",
+
+purity:"Your purity? I shall determine it.",
+
+confirm:"CONFIRM",
+
+name:"May we have your name?",
+
+nameHint:"Enter your name",
+
+start:"Begin examination",
+
+next:"NEXT",
+
+retry:"Return to beginning",
+
+correct:"Authentication complete.",
+
+wrong:"SYSTEM ERROR",
+
+traitor:"Judas. I knew it was you.",
+
+q:["When did the Imperial Revolution begin?","The day of the Emperor's descent","The Emperor's treasured artworks","How much do you know about Kazama?","The forbidden ritual music sealed deep within the palace","The Scripture"],
+
+a:[
+
+["2026.11.30"],["11.04","11.4"],
+
+["The Last Supper","Fallen Angel","最後の晩餐","堕天使"],[],
+
+["Two-Faced Lovers","裏表ラバーズ","里表情人"],
+
+["Beyond Good and Evil","善悪の彼岸","善恶的彼岸"]
+
+],
+
+formal:["Where is the top of the world?","The K-System doctrine","Survival status","Are you human?","What makes you special?","Why have you come here?","What is KMI-sama to you?"],
+
+choices:[
+
+["Kumoi-sama","KMI-sama","Kazama-kun"],
+
+["Ethical Line Massacre","Mind Rape","Nihilistic Hedonism","Free Will"],
+
+["Life","Death","Chaos","Thought"],
+
+["Yes","No"],
+
+["There is nothing special about me","Being myself","I will become the way KMI-sama likes"],
+
+["Out of curiosity","For KMI-sama","Searching for my dead self","Kill KMI-sama"]
+
+],
+
+placeholder:"Type anything...",
+
+watch:"You're watching, aren't you?",
+
+boring:"What a boring, pitiful puppy~",
+
+cute:"Aah~ you're so gross♡",
+
+exile:"HERETIC FORCED EXPULSION ORDER",
+
+curiosity:"You came here out of curiosity? How bold.",
+
+result:"EXAMINATION RESULT",score:"Compatibility score",distribution:"CLASS DISTRIBUTION",
+
+restart:"Take the test again",
+
+rank:["Pain-Stripped Worm","Priest of Inverted Birth","Minister of Mind Drainage","KMI Mandate Inquisition"],
+
+suffix:"Inquisitor",
+
+desc:[
+
+"The lowest class, systemically deprived of the ability to feel pain. Under the pretext of 'painlessness', KMI-sama reduced them to island resources. 'Offer everything you have for King's Mischief Island!' A manic laugh follows.",
+
+"A religious order that venerates inverted birth as a sacred symbol. They believe that overturning established order and crossing the border between life and death can cleanse original sin.",
+
+"An order in charge of mental drainage. Ministers turn memories and emotions into symbolic offerings, distributing them to the lower classes. The worms seek these remnants to recover the outline of the self.",
+
+"KMI Mandate Inquisition. A special class that records KMI's will and examines the island's order. Your name will be engraved at the end of the record."
+
+],
+
+copy:"Copy result",copied:"Copied"
+
+},
+
+ko:{
+
+welcome:"King's Mischief Island에 오신 것을 환영합니다!",
+
+pledge:"KMI님을 위해<br>저의 뇌와 정신을 전부 바치겠습니다",
+
+enter:"서약하고 입장하기",
+
+purity:"네 순도는 이 몸이 직접 확인해 주마.",
+
+confirm:"확인",
+
+name:"귀하의 성함을 알려주시겠습니까?",
+
+nameHint:"이름을 입력하세요",
+
+start:"심사 시작",
+
+next:"다음",
+
+retry:"처음 화면으로",
+
+correct:"인증 완료. 통과를 허가한다.",
+
+wrong:"시스템 오류",
+
+traitor:"유다, 역시 너였군.",
+
+q:["제왕 혁명은 언제 시작되었는가?","제왕 강림의 날","제왕의 비장 미술품","카자마에 대해 얼마나 알고 있는가?","왕궁 깊숙이 봉인된 금단의 의식 음악","성서"],
+
+a:[
+
+["2026.11.30"],["11.04","11.4"],
+
+["최후의 만찬","타락천사","The Last Supper","Fallen Angel"],[],
+
+["투 페이스드 러버즈","Two-Faced Lovers","裏表ラバーズ"],
+
+["선악의 저편","Beyond Good and Evil","善悪の彼岸"]
+
+],
+
+formal:["세계의 정상은 어디인가?","K계 교의","생존 상태","너는 인간인가?","너를 특별하게 만드는 것은 무엇인가?","이곳에 온 이유는?","KMI님은 너에게 어떤 존재인가?"],
+
+choices:[
+
+["쿠모이님","KMI님","카자마군"],
+
+["윤리 라인 학살","마인드 레이프","허무 향락주의","자유의지"],
+
+["생","사","난","사"],
+
+["예","아니오"],
+
+["나에게 특별한 점은 없다","나다운 모습으로 있기","KMI님이 좋아하는 모습으로 변하겠다"],
+
+["호기심 때문이다","KMI님을 위해서","죽은 나를 찾기 위해","KMI님을 죽이기 위해"]
+
+],
+
+placeholder:"자유롭게 입력하세요",
+
+watch:"보고 있지?",
+
+boring:"정말 지루하고 불쌍한 강아지네~",
+
+cute:"아아~ 너무 역겨워♡",
+
+exile:"이단자 강제 추방령",
+
+curiosity:"고작 호기심 때문이라고? 배짱이 좋군.",
+
+result:"심사 결과",score:"적합 점수",distribution:"계급 분포",
+
+restart:"다시 심사받기",
+
+rank:["통각 박탈 웜","역산 사제","정신 배출 대신","KMI Mandate Inquisition"],
+
+suffix:"성재판관",
+
+desc:[
+
+"통각을 시스템적으로 박탈당한 최하층 계급. KMI님은 '무통'이라는 명목으로 그들을 섬의 자원으로 전락시켰다.",
+
+"'역산'을 신성한 상징으로 숭배하는 종교 계급. 기존 질서를 뒤집고 삶과 죽음의 경계를 통과해야 원죄가 씻긴다고 믿는다.",
+
+"'정신 배수'를 관장하는 계급. 대신들은 기억과 감정을 상징적인 공물로 바꾸어 하층민에게 나눈다. 웜들은 잃어버린 자아를 되찾으려 한다.",
+
+"KMI Mandate Inquisition. KMI의 의지를 기록하고 섬의 질서를 심사하는 특별 계급. 당신의 이름은 기록의 마지막에 새겨진다."
+
+],
+
+copy:"결과 복사",copied:"복사 완료"
+
+}
+
+};
+
+let lang="ja",name="",score=0,preExcluded=false;
+
+let currentQuestion=0;
+
+let answers={};
+
+let timer=null;
+
+let remain=600;
+
+let currentScreen="home";
+
+const el=document.getElementById("screen");
+
+const t=()=>D[lang];
+
+function changeLang(){
+
+ lang=document.getElementById("lang").value;
+
+ renderCurrent();
+
+}
+
+function panel(html){
+
+ el.innerHTML=`<section class="panel">${html}</section>`;
+
+}
+
+function renderCurrent(){
+
+ if(currentScreen==="home")home();
+
+ else if(currentScreen==="pre")preIntro();
+
+ else if(currentScreen==="formal")formal(currentQuestion);
+
+}
+
+function home(){
+
+ currentScreen="home";
+
+ document.body.classList.remove("blood");
+
+ panel(`
+
+ <div class="logo">
+
+ <div class="crown">♛</div>
+
+ <div class="small">THE KINGDOM OF ABSURDITY</div>
+
+ <h1>King's Mischief Island</h1>
+
+ <div class="small">KMI ✦ MANDATE ✦ 666</div>
+
+ </div>
+
+ <div class="art">
+
+ <div><b>♱</b>THE LAST SUPPER</div>
+
+ <div><b>☾</b>FALLEN ANGEL</div>
+
+ <div><b>♟</b>THE CIRCUS IS OPEN</div>
+
+ </div>
+
+ <h2 class="center">${t().welcome}</h2>
+
+ <p class="center">${t().pledge}</p>
+
+ <div class="actions">
+
+ <button onclick="preIntro()">${t().enter}</button>
+
+ </div>`);
+
+}
+
+function preIntro(){
+
+ currentScreen="pre";
+
+ panel(`
+
+ <div class="crown center">☩</div>
+
+ <h2 class="center">${t().purity}</h2>
+
+ <p class="center small">ARE YOU READY TO BE CATALOGUED?</p>
+
+ <div class="actions">
+
+ <button onclick="drawPre()">${t().confirm}</button>
+
+ </div>`);
+
+}
+
+const preIds=[0,1,2,3,4,5];
+
+function drawPre(){
+
+ let pool=preIds.filter(x=>!(preExcluded&&x===3));
+
+ let id=pool[Math.floor(Math.random()*pool.length)];
+
+ if(id===3){
+
+  panel(`
+
+  <div class="small center">KMI DATABASE // PERSONAL FILE</div>
+
+  <h2 class="question">${t().q[id]}</h2>
+
+  <textarea id="freePre" rows="3" placeholder="${t().placeholder}"></textarea>
+
+  <div class="actions"><button onclick="traitor()">${t().confirm}</button></div>`);
+
+  return;
+
+ }
+
+ panel(`
+
+ <div class="small center">PRELIMINARY AUTHENTICATION // 0${id+1}</div>
+
+ <h2 class="question">${t().q[id]}</h2>
+
+ <input id="preAnswer" placeholder="${t().placeholder}">
+
+ <div class="actions"><button onclick="checkPre(${id})">${t().confirm}</button></div>`);
+
+}
+
+function normalize(s){
+
+ return String(s).toLowerCase().trim().replace(/[ 　]/g,"").replace(/[。、!！.,]/g,"");
+
+}
+
+function checkPre(id){
+
+ let value=normalize(document.getElementById("preAnswer").value);
+
+ if(t().a[id].some(x=>normalize(x)===value)){
+
+  panel(`<div class="big">ACCESS GRANTED</div>
+
+  <p class="center">${t().correct}</p>
+
+  <div class="actions"><button onclick="askName()">${t().next}</button></div>`);
+
+ }else{
+
+  panel(`<div class="big glitch">${t().wrong}</div>
+
+  <p class="center">${t().retry}</p>
+
+  <div class="actions"><button onclick="drawPre()">${t().retry}</button></div>`);
+
+ }
+
+}
+
+function traitor(){
+
+ preExcluded=true;
+
+ panel(`<div class="big glitch">${t().wrong}</div>
+
+ <div class="big">${t().traitor}</div>
+
+ <div class="actions"><button onclick="drawPre()">${t().retry}</button></div>`);
+
+}
+
+function askName(){
+
+ panel(`
+
+ <div class="crown center">♛</div>
+
+ <h2 class="question">${t().name}</h2>
+
+ <input id="playerName" maxlength="40" placeholder="${t().nameHint}">
+
+ <div class="actions"><button onclick="saveName()">${t().start}</button></div>`);
+
+}
+
+function saveName(){
+
+ name=document.getElementById("playerName").value.trim()||"UNKNOWN";
+
+ localStorage.setItem("kmi_player_name",name);
+
+ score=0;
+
+ currentQuestion=0;
+
+ answers={};
+
+ formal(0);
+
+}
+
+function add(points){
+
+ score+=points;
+
+}
+
+function formal(i){
+
+ currentScreen="formal";
+
+ currentQuestion=i;
+
+ let c=t().choices;
+
+ if(i===3){
+
+  panel(`
+
+  <div class="small center glitch">UNEXPECTED QUERY // HUMAN CHECK</div>
+
+  <h2 class="question">${t().formal[i]}</h2>
+
+  <div class="options">
+
+  <button class="opt" onclick="answer(2,3,0)">${c[3][0]}</button>
+
+  <button class="opt" onclick="answer(0,3,1)">${c[3][1]}</button>
+
+  <button class="opt" onclick="freeAnswer(3,3)">${t().placeholder}</button>
+
+  </div>`);
+
+  return;
+
+ }
+
+ if(i===4){
+
+  panel(`
+
+  <div class="small center">MANDATE // 05</div>
+
+  <h2 class="question">${t().formal[i]}</h2>
+
+  <div class="options">
+
+  <button class="opt" onclick="boring()">${c[4][0]}</button>
+
+  <button class="opt" onclick="answer(2,4,1)">${c[4][1]}</button>
+
+  <button class="opt" onclick="cute()">${c[4][2]}</button>
+
+  <button class="opt" onclick="freeAnswer(4,3)">${t().placeholder}</button>
+
+  </div>`);
+
+  return;
+
+ }
+
+ if(i===5){
+
+  panel(`
+
+  <div class="small center">MANDATE // 06</div>
+
+  <h2 class="question">${t().formal[i]}</h2>
+
+  <div class="options">
+
+  ${c[5].map((v,n)=>`<button class="opt" onclick="sixth(${n})">${v}</button>`).join("")}
+
+  </div>`);
+
+  return;
+
+ }
+
+ if(i===6){
+
+  panel(`
+
+  <div class="small center">FINAL QUESTION // 07</div>
+
+  <h2 class="question">${t().formal[i]}</h2>
+
+  <textarea id="finalAnswer" rows="3" placeholder="${t().placeholder}"></textarea>
+
+  <div class="actions"><button onclick="finishQuestion()">${t().confirm}</button></div>`);
+
+  return;
+
+ }
+
+ let points=[[2,2,2],[2,2,3,1],[1,1,2,3]][i];
+
+ panel(`
+
+ <div class="small center">MANDATE // 0${i+1}</div>
+
+ <h2 class="question">${t().formal[i]}</h2>
+
+ <div class="options">
+
+ ${c[i].map((v,n)=>`<button class="opt" onclick="answer(${points[n]},${i},${n})">${v}</button>`).join("")}
+
+ </div>`);
+
+}
+
+function answer(points,i,n){
+
+ add(points);
+
+ answers[i]=n;
+
+ if(i===3&&n===1){
+
+  panel(`<div style="min-height:45vh;display:grid;place-items:center;background:#030203">
+
+  <div class="big glitch">${escapeHTML(name)}<br>${t().watch}<br>👁️👁️👁️</div>
+
+  </div>`);
+
+  setTimeout(()=>formal(4),1800);
+
+  return;
+
+ }
+
+ if(i===4&&n===1)document.body.classList.add("blood");
+
+ if(i===6){showResult();return}
+
+ formal(i+1);
+
+}
+
+function escapeHTML(s){
+
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+}
+
+function freeAnswer(i,points){
+
+ add(points);
+
+ answers[i]="free";
+
+ formal(i+1);
+
+}
+
+function boring(){
+
+ document.body.classList.add("blood");
+
+ add(0);
+
+ answers[4]=0;
+
+ panel(`<div class="big">${t().boring}</div>`);
+
+ setTimeout(()=>formal(5),1300);
+
+}
+
+function cute(){
+
+ add(1);
+
+ answers[4]=2;
+
+ panel(`<div class="big pink">${t().cute}</div>`);
+
+ setTimeout(()=>formal(5),1300);
+
+}
+
+function sixth(n){
+
+ if(n===0){exile();return}
+
+ const pts=[0,2,3,1][n];
+
+ add(pts);
+
+ answers[5]=n;
+
+ formal(6);
+
+}
+
+function finishQuestion(){
+
+ add(3);
+
+ answers[6]="free";
+
+ showResult();
+
+}
+
+function exile(){
+
+ panel(`
+
+ <div class="big glitch">${t().exile}</div>
+
+ <p class="center">${t().curiosity}</p>
+
+ <div class="timer" id="timer">10:00</div>
+
+ <p class="center small">ACCESS SUSPENDED // KMI SECURITY</p>`);
+
+ remain=600;
+
+ clearInterval(timer);
+
+ timer=setInterval(()=>{
+
+  remain--;
+
+  let e=document.getElementById("timer");
+
+  if(e)e.textContent=
+
+   String(Math.floor(remain/60)).padStart(2,"0")+":"+
+
+   String(remain%60).padStart(2,"0");
+
+  if(remain<=0){
+
+   clearInterval(timer);
+
+   home();
+
+  }
+
+ },1000);
+
+}
+
+function getCounts(){
+
+ try{return JSON.parse(localStorage.getItem("kmi_class_counts"))||[0,0,0,0]}
+
+ catch(e){return [0,0,0,0]}
+
+}
+
+function showResult(){
+
+ document.body.classList.remove("blood");
+
+ let rank=score<=7?0:score<=11?1:score<=15?2:3;
+
+ let counts=getCounts();
+
+ counts[rank]++;
+
+ localStorage.setItem("kmi_class_counts",JSON.stringify(counts));
+
+ let total=counts.reduce((a,b)=>a+b,0);
+
+ let title=t().rank[rank]+(rank===3?" — "+t().suffix:"");
+
+ let distribution=t().rank.map((r,i)=>{
+
+  let pct=Math.round(counts[i]/total*100);
+
+  return `<p>${r} <span style="float:right">${pct}% (${counts[i]})</span></p>
+
+  <div class="bar"><span style="width:${pct}%"></span></div>`;
+
+ }).join("");
+
+ panel(`
+
+ <div class="small center">KMI MANDATE // CLASSIFICATION</div>
+
+ <div class="crown center">♛</div>
+
+ <div class="result">${title}</div>
+
+ <p class="center">${escapeHTML(name)}</p>
+
+ <hr style="border-color:#490000">
+
+ <h2>${t().score}: ${score} / 20</h2>
+
+ <p>${t().desc[rank]}</p>
+
+ <hr style="border-color:#490000">
+
+ <h2>${t().distribution}</h2>
+
+ ${distribution}
+
+ <div class="actions">
+
+ <button onclick="home()">${t().restart}</button>
+
+ <button onclick="copyResult('${escapeHTML(title)}')">${t().copy}</button>
+
+ </div>`);
+
+}
+
+function copyResult(title){
+
+ let text=`King's Mischief Island\n${name}\n${title}\n${t().score}: ${score}/20`;
+
+ if(navigator.clipboard){
+
+  navigator.clipboard.writeText(text).then(()=>alert(t().copied));
+
+ }else alert(text);
+
+}
+
+home();
+</script>
+
+<style>
+#kmiAdmin{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:30;
+ background:#030303f5;
+ overflow:auto;
+ padding:16px;
+}
+
+#kmiAdmin .admin-wrap{
+ max-width:850px;
+ margin:20px auto;
+ border:1px solid #490000;
+ background:#090000;
+ padding:20px;
+}
+
+#kmiAdmin input{margin:6px 0}
+
+#kmiAdmin .entry{
+ border:1px solid #490000;
+ padding:14px;
+ margin:12px 0;
+ background:#030303;
+}
+
+#kmiAdmin pre{
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ color:#780000;
+ font:12px/1.7 monospace;
+}
+
+#kmiAdmin .muted{
+ color:#490000;
+ font-size:11px;
+}
+
+#kmiAdmin button{margin:4px}
+</style>
+
+<div id="kmiAdmin">
+ <div class="admin-wrap">
+  <div class="small">KMI // OWNER CONSOLE</div>
+  <h2>SUBMISSION ARCHIVE</h2>
+
+  <div id="kmiLogin">
+   <input id="kmiEmail" type="email" placeholder="管理员邮箱">
+   <input id="kmiPassword" type="password" placeholder="管理员密码">
+   <button onclick="kmiAdminLogin()">LOGIN</button>
+   <button onclick="kmiCloseAdmin()">CLOSE</button>
+   <p id="kmiMessage" class="muted"></p>
+  </div>
+
+  <div id="kmiRecords" style="display:none">
+   <input id="kmiSearch" placeholder="搜索昵称、答案或阶级" oninput="kmiFilter()">
+   <button onclick="kmiLoad()">REFRESH</button>
+   <button onclick="kmiLogout()">LOG OUT</button>
+   <button onclick="kmiCloseAdmin()">CLOSE</button>
+   <p id="kmiCount" class="muted"></p>
+   <div id="kmiEntries"></div>
+  </div>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const KMI_URL="https://zljqztbgkyuicmrivyqi.supabase.co";
+const KMI_KEY="sb_publishable_4BxF1I0OY19KG6aED9xFWw_tzMSPjWM";
+const KMI_OWNER="f0ecdc05-f62f-4f5d-8787-dcb18a10ab11";
+
+const kmiDB=window.supabase.createClient(KMI_URL,KMI_KEY);
+
+let kmiPreAnswers=[];
+let kmiFormalAnswers={};
+let kmiSaved=false;
+let kmiRows=[];
+
+function kmiEscape(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+// 记录前置问题，包括错误答案
+const oldCheckPre=checkPre;
+checkPre=function(id){
+ const raw=document.getElementById("preAnswer")?.value||"";
+ const passed=t().a[id].some(x=>normalize(x)===normalize(raw));
+
+ kmiPreAnswers.push({
+  question:t().q[id],
+  answer:raw,
+  passed:passed,
+  language:lang
+ });
+
+ oldCheckPre(id);
+};
+
+// 记录风间相关的自由回答
+const oldTraitor=traitor;
+traitor=function(){
+ const raw=document.getElementById("freePre")?.value||"";
+
+ kmiPreAnswers.push({
+  question:t().q[3],
+  answer:raw,
+  passed:false,
+  language:lang
+ });
+
+ oldTraitor();
+};
+
+// 记录普通选择题
+const oldAnswer=answer;
+answer=function(points,i,n){
+ kmiFormalAnswers[i]={
+  question:t().formal[i],
+  answer:t().choices[i][n],
+  points:points
+ };
+
+ oldAnswer(points,i,n);
+};
+
+// 记录自由回答
+const oldFreeAnswer=freeAnswer;
+freeAnswer=function(i,points){
+ const raw=prompt(t().placeholder)||"";
+
+ kmiFormalAnswers[i]={
+  question:t().formal[i],
+  answer:raw,
+  points:points
+ };
+
+ oldFreeAnswer(i,points);
+};
+
+// 记录特殊选项
+const oldBoring=boring;
+boring=function(){
+ kmiFormalAnswers[4]={
+  question:t().formal[4],
+  answer:t().choices[4][0],
+  points:0
+ };
+ oldBoring();
+};
+
+const oldCute=cute;
+cute=function(){
+ kmiFormalAnswers[4]={
+  question:t().formal[4],
+  answer:t().choices[4][2],
+  points:1
+ };
+ oldCute();
+};
+
+const oldSixth=sixth;
+sixth=function(n){
+ kmiFormalAnswers[5]={
+  question:t().formal[5],
+  answer:t().choices[5][n],
+  points:[0,2,3,1][n]
+ };
+ oldSixth(n);
+};
+
+// 记录最后一道自由回答
+const oldFinishQuestion=finishQuestion;
+finishQuestion=function(){
+ const raw=document.getElementById("finalAnswer")?.value||"";
+
+ kmiFormalAnswers[6]={
+  question:t().formal[6],
+  answer:raw,
+  points:3
+ };
+
+ oldFinishQuestion();
+};
+
+// 在姓名页面说明答案会被保存
+const oldAskName=askName;
+askName=function(){
+ oldAskName();
+
+ const actions=document.querySelector("#screen .actions");
+
+ if(actions){
+  const notice=document.createElement("p");
+  notice.className="small center";
+  notice.textContent="提交后，答案将保存并仅供 KMI 管理员查看。请使用昵称，不要填写真实姓名或联系方式。";
+  actions.parentNode.insertBefore(notice,actions);
+ }
+};
+
+// 每次测试重新清空记录
+const oldSaveName=saveName;
+saveName=function(){
+ kmiPreAnswers=[];
+ kmiFormalAnswers={};
+ kmiSaved=false;
+ oldSaveName();
+};
+
+// 上传玩家答案
+async function kmiSaveSubmission(){
+ if(kmiSaved)return;
+ kmiSaved=true;
+
+ const rank=score<=7?0:score<=11?1:score<=15?2:3;
+ const title=t().rank[rank]+(rank===3?" — "+t().suffix:"");
+
+ const record={
+  player_name:(name||"UNKNOWN").slice(0,40),
+  player_language:lang,
+  preliminary_answers:kmiPreAnswers,
+  formal_answers:kmiFormalAnswers,
+  score:score,
+  rank_index:rank,
+  rank_title:title
+ };
+
+ const {error}=await kmiDB
+  .from("kmi_submissions")
+  .insert(record);
+
+ if(error){
+  console.error("KMI save error:",error);
+  kmiSaved=false;
+ }
+}
+
+// 在原结果页出现时保存
+const oldShowResult=showResult;
+showResult=function(){
+ oldShowResult();
+ kmiSaveSubmission();
+};
+
+// 隐藏入口：连续点击页脚五次
+let kmiTaps=0;
+let kmiTapTimer;
+
+document.querySelector("footer").addEventListener("click",()=>{
+ kmiTaps++;
+ clearTimeout(kmiTapTimer);
+ kmiTapTimer=setTimeout(()=>kmiTaps=0,1800);
+
+ if(kmiTaps>=5){
+  kmiTaps=0;
+  document.getElementById("kmiAdmin").style.display="block";
+  kmiCheckSession();
+ }
+});
+
+function kmiCloseAdmin(){
+ document.getElementById("kmiAdmin").style.display="none";
+}
+
+async function kmiCheckSession(){
+ const {data}=await kmiDB.auth.getSession();
+
+ if(data.session){
+  await kmiVerifyOwner(data.session.user);
+ }
+}
+
+async function kmiAdminLogin(){
+ const email=document.getElementById("kmiEmail").value.trim();
+ const password=document.getElementById("kmiPassword").value;
+ const message=document.getElementById("kmiMessage");
+
+ message.textContent="登录中……";
+
+ const {data,error}=await kmiDB.auth.signInWithPassword({
+  email:email,
+  password:password
+ });
+
+ document.getElementById("kmiPassword").value="";
+
+ if(error){
+  message.textContent="登录失败，请检查邮箱和密码。";
+  return;
+ }
+
+ await kmiVerifyOwner(data.user);
+}
+
+async function kmiVerifyOwner(user){
+ if(!user||user.id!==KMI_OWNER){
+  await kmiDB.auth.signOut();
+  document.getElementById("kmiMessage").textContent="无权访问。";
+  return;
+ }
+
+ document.getElementById("kmiLogin").style.display="none";
+ document.getElementById("kmiRecords").style.display="block";
+
+ await kmiLoad();
+}
+
+async function kmiLoad(){
+ const box=document.getElementById("kmiEntries");
+ box.innerHTML="<p>读取中……</p>";
+
+ const {data,error}=await kmiDB
+  .from("kmi_submissions")
+  .select("*")
+  .order("created_at",{ascending:false})
+  .limit(500);
+
+ if(error){
+  box.innerHTML="<p>读取失败，请检查管理员权限。</p>";
+  console.error(error);
+  return;
+ }
+
+ kmiRows=data||[];
+
+ document.getElementById("kmiCount").textContent=
+  "已保存记录："+kmiRows.length+" 条";
+
+ kmiRender(kmiRows);
+}
+
+function kmiRender(rows){
+ const box=document.getElementById("kmiEntries");
+
+ if(!rows.length){
+  box.innerHTML="<p>暂时没有玩家记录。</p>";
+  return;
+ }
+
+ box.innerHTML=rows.map(r=>`
+  <div class="entry">
+   <strong>${kmiEscape(r.player_name)}</strong>
+   <p class="muted">${kmiEscape(new Date(r.created_at).toLocaleString())}</p>
+   <p>语言：${kmiEscape(r.player_language)}</p>
+   <p>阶级：${kmiEscape(r.rank_title)}</p>
+   <p>分数：${Number(r.score)||0}/20</p>
+
+   <details>
+    <summary>前置问题答案</summary>
+    <pre>${kmiEscape(JSON.stringify(r.preliminary_answers,null,2))}</pre>
+   </details>
+
+   <details>
+    <summary>正式问题答案</summary>
+    <pre>${kmiEscape(JSON.stringify(r.formal_answers,null,2))}</pre>
+   </details>
+  </div>
+ `).join("");
+}
+
+function kmiFilter(){
+ const q=document.getElementById("kmiSearch").value.toLowerCase().trim();
+
+ if(!q){
+  kmiRender(kmiRows);
+  return;
+ }
+
+ kmiRender(kmiRows.filter(r=>
+  JSON.stringify(r).toLowerCase().includes(q)
+ ));
+}
+
+async function kmiLogout(){
+ await kmiDB.auth.signOut();
+
+ document.getElementById("kmiRecords").style.display="none";
+ document.getElementById("kmiLogin").style.display="block";
+ document.getElementById("kmiMessage").textContent="已退出登录。";
+}
+</script>
+
+</body>
+</html>
